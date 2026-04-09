@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGov vs. Tyler Munis — Hall County GA Full Analysis</title>
+<meta name="description" content="Full capability analysis: OpenGov vs Tyler Munis for Grants, Capital Budget &amp; Projects, and Procurement — Hall County, GA.">
+<meta property="og:title" content="OpenGov vs. Tyler Munis — Hall County GA Full Analysis">
+<meta property="og:description" content="Grants, CBPM, and procurement capability comparison for Hall County, GA.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --og:#1E3A5F;--og-light:#2E75B6;--ty:#CC3300;--ty-light:#E8BFBF;
+  --yes:#1A6B5A;--yes-bg:#EAF5F2;--part:#A86200;--part-bg:#FFF7ED;--no:#9B1C1C;--no-bg:#FEF2F2;
+  --border:#E2E8F0;--row-alt:#F7FAFC;--dark:#1A2733;--mid:#4A5568;--light:#718096;
+  --adv-bg:#E8F4F0;--gap-bg:#FFF0E8;
+}
+body{font-family:'DM Sans',sans-serif;background:#F0F4F8;color:var(--dark);font-size:13px;}
+.page{max-width:1280px;margin:0 auto;padding:24px 28px 48px;}
+
+.report-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.report-title{font-size:21px;font-weight:700;letter-spacing:-0.4px;color:var(--og);}
+.report-sub{font-size:11.5px;color:var(--light);margin-top:3px;max-width:600px;line-height:1.5;}
+.report-meta{font-size:11px;color:var(--light);font-style:italic;text-align:right;line-height:1.7;}
+.report-meta strong{color:var(--og);font-style:normal;}
+.share-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.share-row .btn{font-size:10.5px;padding:4px 10px;}
+.share-feedback{font-size:10px;color:var(--yes);font-style:normal;}
+.share-hint{font-size:10px;color:var(--light);max-width:320px;text-align:right;line-height:1.4;}
+
+.context-bar{background:white;border-radius:8px;border:1.5px solid var(--og-light);padding:10px 16px;margin-bottom:16px;font-size:11.5px;color:var(--mid);line-height:1.6;}
+.context-bar strong{color:var(--og);}
+
+.disclaimer{background:#FFFBEB;border-left:3px solid #D97706;padding:7px 12px;border-radius:0 6px 6px 0;margin-bottom:16px;font-size:11px;color:#92400E;line-height:1.5;}
+
+.score-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.score-card{background:white;border-radius:8px;border:1.5px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:14px;}
+.score-card.og{border-color:var(--og);background:var(--og);}
+.score-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;}
+.score-card.og .score-icon{background:rgba(255,255,255,0.15);color:white;}
+.score-card.ty .score-icon{background:#FEE2E2;color:var(--ty);}
+.score-body{flex:1;}
+.score-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.score-card.og .score-name{color:rgba(255,255,255,0.8);}
+.score-card.ty .score-name{color:var(--mid);}
+.score-num{font-size:22px;font-weight:700;}
+.score-card.og .score-num{color:white;}
+.score-card.ty .score-num{color:var(--ty);}
+.score-detail{font-size:10.5px;}
+.score-card.og .score-detail{color:rgba(255,255,255,0.6);}
+.score-card.ty .score-detail{color:var(--light);}
+
+/* Tab nav */
+.tab-nav{display:flex;gap:4px;margin-bottom:0;border-bottom:2px solid var(--border);}
+.tab-btn{padding:8px 18px;border-radius:6px 6px 0 0;font-size:12px;font-weight:600;border:1.5px solid transparent;border-bottom:none;cursor:pointer;font-family:inherit;background:#E2E8F0;color:var(--mid);transition:all .15s;position:relative;bottom:-2px;}
+.tab-btn.active{background:white;border-color:var(--border);border-bottom-color:white;color:var(--og);}
+.tab-panel{display:none;background:white;border:1.5px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:0;}
+.tab-panel.active{display:block;}
+
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0 8px 0;}
+.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mid);}
+.sym-pill{width:22px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.y-pill{background:var(--yes-bg);color:var(--yes);}
+.p-pill{background:var(--part-bg);color:var(--part);}
+.n-pill{background:var(--no-bg);color:var(--no);}
+.actions{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{padding:5px 11px;border-radius:6px;font-size:11px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-primary{background:var(--og-light);color:white;}
+.btn-adv{background:var(--adv-bg);color:#0F5940;border:1px solid #B2DDD4;}
+.btn-gap{background:var(--gap-bg);color:#7C3800;border:1px solid #F5CBB0;}
+.btn-outline{background:white;color:var(--mid);border:1px solid var(--border);}
+
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:860px;}
+thead th{padding:9px 8px;text-align:center;font-size:10px;font-weight:700;letter-spacing:0.5px;white-space:nowrap;border-bottom:2px solid var(--border);}
+thead th.feat-col{text-align:left;background:var(--og);color:white;width:240px;}
+thead th.og-col{background:var(--og);color:#A8C4F0;}
+thead th.ty-col{background:#F5E8E8;color:var(--ty);}
+thead th.note-col{background:#FFF8F0;color:#7C3800;text-align:left;font-size:10px;min-width:180px;}
+
+tr.cat-row td{background:var(--og);color:white;font-weight:700;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 12px;border-top:2px solid rgba(255,255,255,0.12);}
+
+tbody tr.feat:nth-child(even){background:var(--row-alt);}
+tbody tr.feat:nth-child(odd){background:white;}
+tbody tr.feat:hover{background:#EEF4FF;}
+tbody tr.feat.hidden{display:none;}
+tbody tr.feat.is-adv{background:var(--adv-bg) !important;}
+tbody tr.feat.is-gap{background:var(--gap-bg) !important;}
+
+td.feat-cell{padding:8px 12px;font-size:12px;color:var(--dark);font-weight:500;border-right:2px solid var(--border);min-width:200px;vertical-align:middle;}
+td.feat-cell .sub{font-size:10px;color:var(--light);font-weight:400;margin-top:1px;}
+td.sym-cell{padding:5px 4px;text-align:center;vertical-align:middle;border-right:1px solid #EDF2F7;}
+td.note-cell{padding:6px 10px;font-size:10.5px;color:#5A3A00;line-height:1.45;vertical-align:middle;border-left:2px solid #F0D8B5;background:#FFFAF5;}
+
+.sym{display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;border-radius:4px;font-size:13px;font-weight:800;}
+.sy{background:var(--yes-bg);color:var(--yes);}
+.sp{background:var(--part-bg);color:var(--part);}
+.sn{background:var(--no-bg);color:var(--no);}
+
+.tag{display:inline-block;font-size:8px;font-weight:700;border-radius:3px;padding:1px 5px;margin-right:4px;letter-spacing:0.4px;vertical-align:middle;}
+.tag-adv{background:#D1FAE5;color:#065F46;}
+.tag-gap{background:#FEE2E2;color:#991B1B;}
+
+tr.subtotal td{background:#F8FAFC;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);}
+td.st-label{padding:4px 12px;font-size:9.5px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:0.6px;}
+td.st-score{text-align:center;padding:3px 4px;}
+td.st-note{padding:4px 10px;font-size:10px;color:var(--light);font-style:italic;background:#FFFAF5;}
+.badge{display:inline-block;font-size:9.5px;font-weight:700;border-radius:10px;padding:1px 7px;}
+.b-og{background:var(--og);color:white;}
+.b-ty{background:#FEE2E2;color:var(--ty);}
+.b-tie{background:#EDF2F7;color:var(--mid);}
+
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;padding:0 1px;}
+.sum-card{background:white;border-radius:8px;border:1.5px solid var(--border);padding:14px 16px;}
+.sum-card.og{border-color:var(--og);}
+.sum-card.ty{border-color:var(--ty);}
+.sum-card h4{font-size:11.5px;font-weight:700;margin-bottom:8px;}
+.sum-card.og h4{color:var(--og);}
+.sum-card.ty h4{color:var(--ty);}
+.sum-card p{font-size:11px;color:var(--mid);line-height:1.6;}
+.sum-card .label{font-size:10px;font-weight:700;margin-top:8px;text-transform:uppercase;letter-spacing:0.5px;}
+.sum-card.og .str{color:var(--yes);}
+.sum-card.ty .str{color:var(--ty);}
+.sum-card .weak{color:var(--part);}
+
+.scenario-block{margin-top:22px;padding:0 1px;}
+.scenario-block h3{font-size:13px;font-weight:700;color:var(--og);margin-bottom:10px;}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sc-card{background:white;border-radius:8px;border:1.5px solid var(--border);padding:13px 15px;}
+.sc-card.erp{border-color:var(--og);border-width:2px;}
+.sc-card h5{font-size:11px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.sc-card.erp h5{color:var(--og);}
+.sc-card.no-erp h5{color:var(--og-light);}
+.sc-tag{display:inline-block;font-size:8.5px;font-weight:700;border-radius:3px;padding:1px 6px;letter-spacing:0.4px;}
+.sc-tag.best{background:#D1FAE5;color:#065F46;}
+.sc-tag.strong{background:#DBEAFE;color:#1E40AF;}
+.sc-card p{font-size:10.5px;color:var(--mid);line-height:1.55;}
+.sc-card ul{margin:6px 0 0 14px;font-size:10.5px;color:var(--mid);line-height:1.7;}
+.sc-card ul li{margin-bottom:1px;}
+.sc-card .win{color:var(--yes);font-weight:700;}
+.divider{border:none;border-top:1.5px solid var(--border);margin:22px 0;}
+
+.tf{margin-top:10px;font-size:10px;color:var(--light);font-style:italic;padding:0 1px;}
+
+/* Overall scores bar */
+.overall-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.ov-card{background:white;border-radius:8px;border:1.5px solid var(--border);padding:10px 14px;text-align:center;}
+.ov-card.total{border-color:var(--og);background:var(--og);color:white;}
+.ov-label{font-size:10px;font-weight:600;opacity:0.7;margin-bottom:3px;}
+.ov-num{font-size:18px;font-weight:700;}
+.ov-card.og-s .ov-num{color:var(--og);}
+.ov-card.ty-s .ov-num{color:var(--ty);}
+.ov-card.total .ov-num{color:white;}
+.ov-sub{font-size:9px;opacity:0.6;margin-top:2px;}
+
+@media print{.actions,.btn,.tab-nav{display:none;}body{background:white;}.page{padding:12px 16px;}.tab-panel{display:block !important;border:none;}.tab-panel+.tab-panel{margin-top:24px;border-top:2px solid var(--border);padding-top:16px;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="report-header">
+  <div>
+    <div class="report-title">OpenGov vs. Tyler Munis — Full Capability Analysis</div>
+    <div class="report-sub">Grants Management · Capital Budget &amp; Project Management · Procurement (PRO) | Hall County, GA · April 2026</div>
+  </div>
+  <div class="report-meta">
+    <strong>INTERNAL USE ONLY</strong><br>
+    Dave &amp; team first pass<br>
+    April 2026 · Hall County, GA
+    <div class="share-row">
+      <button type="button" class="btn btn-outline" id="copy-share-link" title="Copies this page URL including the open tab">Copy share link</button>
+      <span class="share-feedback" id="copy-share-feedback" hidden>Link copied</span>
+    </div>
+    <p class="share-hint" id="share-host-hint" hidden>For a link others can open, host this HTML on HTTPS (e.g. Netlify Drop, GitHub Pages, or your intranet).</p>
+  </div>
+</div>
+
+<div class="context-bar">
+  <strong>Opportunity context:</strong> Hall County is evaluating PRO, Grants, and Capital Budget &amp; Project Management (CBPM). The Finance Director claims Tyler Munis (Vendor Self Service, Contract Management, and Tyler Grants) can cover most of this scope — with the exception of CBPM, which they concede. The Deputy County Administrator, a former OpenGov multi-solution user at Glynn County, GA, disagrees and has requested a direct capability comparison to build his internal case. This document covers all three solutions.
+</div>
+
+<div class="disclaimer">
+  <strong>Methodology note:</strong> Tyler capabilities are assessed from public product documentation, Tyler's published Grant &amp; Project Tracking product sheet, Tyler Munis training materials published by client agencies, and independent third-party ERP reviews. Where Tyler's capability is not publicly documented, it is marked partial (◑) or not present (✗). No unannounced features are credited to either vendor. Dave/team should correct anywhere field intelligence contradicts the research.
+</div>
+
+<div class="overall-bar" id="overall-bar">
+  <div class="ov-card og-s"><div class="ov-label">OpenGov Total Score</div><div class="ov-num" id="total-og">—</div><div class="ov-sub">Across all 3 solutions</div></div>
+  <div class="ov-card total"><div class="ov-label">Features Compared</div><div class="ov-num" id="total-feat">—</div><div class="ov-sub">Across Grants · CBPM · PRO</div></div>
+  <div class="ov-card ty-s"><div class="ov-label">Tyler Total Score</div><div class="ov-num" id="total-ty">—</div><div class="ov-sub">Across all 3 solutions</div></div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav" role="tablist">
+  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="grants">Grants Management</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cbpm">Capital Budget &amp; Projects</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pro">Procurement (PRO)</button>
+</div>
+
+<!-- ==================== GRANTS TAB ==================== -->
+<div class="tab-panel active" id="tab-grants">
+  <div style="padding:0 12px;">
+  <div class="score-strip" style="margin-top:14px;">
+    <div class="score-card og"><div class="score-icon">OG</div><div class="score-body"><div class="score-name">OpenGov Grants</div><div class="score-num" id="og-score-grants">—</div><div class="score-detail">Purpose-built grants lifecycle on unified platform</div></div></div>
+    <div class="score-card ty"><div class="score-icon">TY</div><div class="score-body"><div class="score-name">Tyler Grants (GL sub-module)</div><div class="score-num" id="ty-score-grants">—</div><div class="score-detail">Financial ledger coding module; no dedicated grants product</div></div></div>
+  </div>
+  <div class="top-bar">
+    <div class="legend"><div class="leg"><div class="sym-pill y-pill">✓</div>Full</div><div class="leg"><div class="sym-pill p-pill">◑</div>Partial</div><div class="leg"><div class="sym-pill n-pill">✗</div>Absent</div></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+      <button class="btn btn-adv" onclick="filter('grants','advantage')">OG wins only</button>
+      <button class="btn btn-gap" onclick="filter('grants','gap')">Gaps only</button>
+      <button class="btn btn-outline" onclick="filter('grants','all')">Show all</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table id="tbl-grants"><thead><tr><th class="feat-col">Feature</th><th class="og-col">OpenGov</th><th class="ty-col">Tyler Munis</th><th class="note-col">Positioning Notes</th></tr></thead><tbody id="tbody-grants"></tbody></table></div>
+  <div class="tf">✓ = Full · ◑ = Partial/workaround · ✗ = Absent · Score = (✓×2)+(◑×1) · Green rows = OG advantage · Amber rows = gap/parity concern</div>
+
+  <div class="summary-grid">
+    <div class="sum-card og"><h4>OpenGov Grants</h4><p>Purpose-built grants lifecycle — intake, evaluation, award, compliance tracking, federal form generation, subrecipient management, and closeout. Not an accounting module with grant fields bolted on. Both Grants and CBPM sit on the same OpenGov platform and share a live data model.</p>
+    <div class="label str">Key differentiators:</div>
+    <p class="str">SF-425 auto-generation from system data. SEFA auto-population (not a raw export). Hard compliance disbursement gate — payments blocked on non-compliant grants. Configurable program-specific compliance workflows (FEMA PA, BRIC, HMGP, CDBG). External applicant portal. Subrecipient compliance portal. Executive Risk Register. No-code admin configuration. Unlimited user model.</p>
+    <div class="label weak">Honest gaps:</div>
+    <p class="weak">Grant opportunity discovery database smaller than Euna's 25,000+ source database. Davis-Bacon wage tracking is partial. Cash flow forecasting for drawdowns is less mature than some point solutions.</p></div>
+    <div class="sum-card ty"><h4>Tyler Munis — Grant &amp; Project Accounting</h4><p>Tyler's "grants management" is the Project and Grant Accounting sub-module of their General Ledger — designed for financial ledger coding, not grants compliance workflows, federal form generation, or pre-award lifecycle management. Tyler VSS, Contract Management, and Grant Accounting are three separate modules with separate data structures.</p>
+    <div class="label str">Where Tyler is genuinely strong:</div>
+    <p class="str">Fund accounting and encumbrance tracking are native and mature. GASB-compliant fund structure. Multi-year project budgeting at the ledger level. If Hall County's primary concern were pure fund accounting, Tyler is adequate.</p>
+    <div class="label weak">Critical absences (not workarounds):</div>
+    <p class="weak">No SF-425 generation. No auto-populated SEFA. No compliance disbursement gate. No ARPA closeout workflow. No FEMA compliance workflows. No pre-award applicant portal. No subrecipient compliance management. No performance/outcome monitoring. No Executive Risk Register. No-code configuration not available. Per-seat licensing.</p></div>
+  </div>
+  </div>
+</div>
+
+<!-- ==================== CBPM TAB ==================== -->
+<div class="tab-panel" id="tab-cbpm">
+  <div style="padding:0 12px;">
+  <div class="score-strip" style="margin-top:14px;">
+    <div class="score-card og"><div class="score-icon">OG</div><div class="score-body"><div class="score-name">OpenGov CBPM</div><div class="score-num" id="og-score-cbpm">—</div><div class="score-detail">Purpose-built capital project management product</div></div></div>
+    <div class="score-card ty"><div class="score-icon">TY</div><div class="score-body"><div class="score-name">Tyler — Project Ledger Only</div><div class="score-num" id="ty-score-cbpm">—</div><div class="score-detail">No dedicated CBPM module — Finance Director conceded this</div></div></div>
+  </div>
+  <div class="top-bar">
+    <div class="legend"><div class="leg"><div class="sym-pill y-pill">✓</div>Full</div><div class="leg"><div class="sym-pill p-pill">◑</div>Partial</div><div class="leg"><div class="sym-pill n-pill">✗</div>Absent</div></div>
+    <div class="actions">
+      <button class="btn btn-adv" onclick="filter('cbpm','advantage')">OG wins only</button>
+      <button class="btn btn-gap" onclick="filter('cbpm','gap')">Gaps only</button>
+      <button class="btn btn-outline" onclick="filter('cbpm','all')">Show all</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table id="tbl-cbpm"><thead><tr><th class="feat-col">Feature</th><th class="og-col">OpenGov</th><th class="ty-col">Tyler Munis</th><th class="note-col">Positioning Notes</th></tr></thead><tbody id="tbody-cbpm"></tbody></table></div>
+  <div class="tf">✓ = Full · ◑ = Partial/workaround · ✗ = Absent · Score = (✓×2)+(◑×1)</div>
+  </div>
+</div>
+
+<!-- ==================== PRO TAB ==================== -->
+<div class="tab-panel" id="tab-pro">
+  <div style="padding:0 12px;">
+  <div class="score-strip" style="margin-top:14px;">
+    <div class="score-card og"><div class="score-icon">OG</div><div class="score-body"><div class="score-name">OpenGov PRO</div><div class="score-num" id="og-score-pro">—</div><div class="score-detail">Purpose-built end-to-end public procurement platform</div></div></div>
+    <div class="score-card ty"><div class="score-icon">TY</div><div class="score-body"><div class="score-name">Tyler VSS + Contract Mgmt</div><div class="score-num" id="ty-score-pro">—</div><div class="score-detail">Vendor registration portal + contract storage; not a procurement system</div></div></div>
+  </div>
+  <div class="top-bar">
+    <div class="legend"><div class="leg"><div class="sym-pill y-pill">✓</div>Full</div><div class="leg"><div class="sym-pill p-pill">◑</div>Partial</div><div class="leg"><div class="sym-pill n-pill">✗</div>Absent</div></div>
+    <div class="actions">
+      <button class="btn btn-adv" onclick="filter('pro','advantage')">OG wins only</button>
+      <button class="btn btn-gap" onclick="filter('pro','gap')">Gaps only</button>
+      <button class="btn btn-outline" onclick="filter('pro','all')">Show all</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table id="tbl-pro"><thead><tr><th class="feat-col">Feature</th><th class="og-col">OpenGov PRO</th><th class="ty-col">Tyler VSS + CM</th><th class="note-col">Positioning Notes</th></tr></thead><tbody id="tbody-pro"></tbody></table></div>
+  <div class="tf">✓ = Full · ◑ = Partial/workaround · ✗ = Absent · Score = (✓×2)+(◑×1)</div>
+
+  <div class="summary-grid">
+    <div class="sum-card og"><h4>OpenGov PRO</h4><p>A purpose-built end-to-end public procurement platform covering the full cycle: intake/request management, solicitation development, supplier engagement, evaluation &amp; awards, and contract management. The only solution in the industry with guided automated solicitation assembly. Free for vendors, always.</p>
+    <div class="label str">Key differentiators:</div>
+    <p class="str">AI Scope Builder — 90% less time building solicitations. Guided automated RFx assembly with intelligent boilerplates. Public Q&amp;A, sealed-bid compliance, public portal access. Bi-lateral contract onboarding checklists. Automated insurance management (COI extraction via AI). Records retention automation. Unlimited user licenses — every department head, auditor, and Finance Director at no extra cost. Native e-signatures including initials. Live chat support for buyers and vendors. 350,000+ vendor network, free to join.</p>
+    <div class="label weak">Honest gaps:</div>
+    <p class="weak">No procure-to-pay financial integration (invoicing) — though PRO integrates with Tyler GL bidirectionally for POs and budget codes. Subcontractor DBE spend tracking is partial vs. PlanetBids. Supplier network smaller than legacy bid networks by count (quality &gt; quantity argument applies).</p></div>
+    <div class="sum-card ty"><h4>Tyler VSS + Contract Management</h4><p>Tyler Vendor Self Service is a vendor registration portal — not a procurement platform. Tyler Contract Management stores contracts but lacks the automation, bi-lateral workflows, and compliance features of a modern procurement solution. The Finance Director's claim that these two modules cover procurement scope is the most factually contestable assertion in this evaluation.</p>
+    <div class="label str">Where Tyler has some capability:</div>
+    <p class="str">Vendor registration and basic document upload via VSS. Contract storage and basic milestone tracking in Contract Management. ERP-native PO and encumbrance data. If Hall County only needs to store vendor records and filed contracts, Tyler is adequate.</p>
+    <div class="label weak">Critical absences:</div>
+    <p class="weak">No solicitation development — zero automation, no RFx assembly, no scope library, no AI. No guided bid response for vendors. No public Q&amp;A. No sealed-bid compliance workflow. No group evaluation module. No ranked scoring. No records retention automation. No bi-lateral contract onboarding. No native e-signatures. No AI of any kind. No live vendor support. Per-seat licensing on all modules. Jefferson County (real customer) could not use Tyler's bid management module after a commodity code upgrade broke it entirely.</p></div>
+  </div>
+
+  <hr class="divider">
+  <div class="scenario-block">
+    <h3>Integration note — PRO works with Tyler GL</h3>
+    <div class="scenario-grid">
+      <div class="sc-card no-erp"><h5><span class="sc-tag strong">Current scenario</span> Hall County stays on Tyler ERP, adds OpenGov PRO</h5>
+      <p>PRO integrates bidirectionally with Tyler Munis GL. Vendor records, budget codes, and PO data sync between systems. Hall County gets a purpose-built procurement front-end without replacing their financial ERP.</p>
+      <ul>
+        <li><span class="win">Budget code sync</span> — PRO pulls live chart-of-accounts data from Tyler so requesters code correctly at intake, reducing Finance send-backs.</li>
+        <li><span class="win">PO data flows back</span> to Tyler GL — no double entry, no manual reconciliation between procurement and finance.</li>
+        <li><span class="win">All procurement compliance features</span> (sealed bids, public portal, audit trail, records retention) available regardless of ERP.</li>
+        <li>The Finance Director's concern about "two systems" is the objection to address — the integration makes PRO the procurement front-end and Tyler the financial back-end. They are designed to work together.</li>
+      </ul></div>
+      <div class="sc-card erp"><h5><span class="sc-tag best">Future scenario</span> Hall County moves to OpenGov ERP</h5>
+      <p>The Deputy County Administrator's Glynn County experience is this scenario — a unified platform where procurement, grants, projects, and financials share one data model. No integration layer, no reconciliation, no system switching.</p>
+      <ul>
+        <li><span class="win">Grant → Budget → Project → Procurement → GL</span> all on one platform.</li>
+        <li><span class="win">One source of truth</span> for Finance Director, grants manager, project manager, and external auditor.</li>
+        <li><span class="win">Real-time budget vs. actual</span> at grant, project, department, fund, and entity level from a single live platform.</li>
+        <li>This is the reason the Deputy County Administrator is such a strong advocate — he has lived the difference firsthand.</li>
+      </ul></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+</div><!-- end page -->
+
+<script>
+const Y="✓",P="◑",N="✗";
+function scoreVal(v){return v===Y?2:v===P?1:0;}
+function sym(v){const cl=v===Y?'sy':v===P?'sp':'sn';return`<span class="sym ${cl}">${v}</span>`;}
+
+const grantsData=[
+{cat:"PRE-AWARD",rows:[
+  {f:"Grant opportunity discovery",sub:"SAM.gov & Grants.gov scraped and displayed in structured view",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov scrapes SAM.gov and Grants.gov and surfaces opportunities in a structured, searchable view inside the platform. Tyler has no native opportunity discovery of any kind. Staff using Tyler must manually search federal sources outside their system."},
+  {f:"Guided external applicant portal",sub:"Branded intake forms for sub-grantees and applicants",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov has a full external applicant portal. Tyler VSS handles vendor registration only — it is not a configurable grant application intake workflow."},
+  {f:"Configurable scoring & evaluation framework",sub:"Multi-stage reviewer workflow and scoring rubrics",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov only. Tyler's grant module does not include pre-award evaluation workflow. Reviewers using Tyler work outside the system."},
+  {f:"Automated submission routing",sub:"Rules-based routing to appropriate reviewers",og:Y,ty:P,type:"advantage",note:"Tyler has basic approval workflows in the ERP, but they are general purchasing workflows adapted to grants — not purpose-built grant review routing."},
+  {f:"Award letter & agreement generation",sub:"Templated award documentation from system data",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler does not generate award documentation from grant records. Users draft outside the system."},
+  {f:"Unlimited user collaboration model",sub:"All stakeholders included without per-seat cost",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler pricing is per-seat. Every additional user accessing Tyler requires a licensed seat. OpenGov's unlimited model is a real cost differentiator at the county level."},
+]},
+{cat:"POST-AWARD LIFECYCLE",rows:[
+  {f:"Centralized grant portfolio dashboard",sub:"All active grants, status, and financials in one view",og:Y,ty:P,type:null,note:"Tyler's Grant Manager provides a list view and basic status tracking but no visual portfolio-level risk dashboards. Status is financial, not compliance-oriented."},
+  {f:"Grant lifecycle manager with deadlines",sub:"Milestones, amendments, calendar integration",og:Y,ty:P,type:null,note:"Tyler tracks date-driven warnings at the grant level. Calendar integration and milestone-based workflow management are not native — users rely on Outlook/manual tracking."},
+  {f:"Compliance-enforced disbursement gating",sub:"Configurable workflow flags incomplete docs and stops payments",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov allows you to configure compliance workflows that flag incomplete or missing documentation and, as a result, prevent payments from being released until requirements are satisfied. This is built through the platform's workflow engine and is tailored to each program's requirements. Tyler has no equivalent compliance gate — payments can go out regardless of document status."},
+  {f:"Automated notifications & workflow alerts",sub:"Event-triggered alerts for deadlines and exceptions",og:Y,ty:P,type:null,note:"Tyler has basic workflow notifications. OpenGov's Automations engine is configurable by admins without vendor involvement."},
+  {f:"Grant amendment & modification history",sub:"Full version history of award term changes",og:Y,ty:P,type:null,note:"Tyler tracks changes at the GL/fund code level but a purpose-built amendment history with document attachments is not documented in public materials."},
+  {f:"Subrecipient / pass-through management",sub:"External portal for subgrantee compliance, W-9s, docs",og:Y,ty:P,type:null,note:"Tyler VSS provides vendor registration and basic document upload — not a full subrecipient compliance management workflow. OpenGov's subrecipient portal tracks compliance status, document submissions, and flags exceptions."},
+  {f:"Performance & outcome monitoring",sub:"KPI tracking tied to grant awards",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler's grant module is financial tracking only. Programmatic outcome monitoring is not a native feature."},
+  {f:"Full closeout & audit readiness workflow",sub:"Reconciliation, documentation, archive",og:Y,ty:P,type:null,note:"Tyler's project accounting supports closeout at the financial ledger level. The structured audit readiness workflow is an OpenGov differentiator."},
+]},
+{cat:"FEDERAL COMPLIANCE & FORM GENERATION",rows:[
+  {f:"SF-425 & standard federal report population",sub:"System data populates any standard federal report including SF-425",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov can populate any standard federal report format using data already in the system — the SF-425 Federal Financial Report is one such report. Because all grant financial and compliance data lives in the platform, there is no manual copy-paste from exports. Tyler users must complete federal reports entirely outside of Munis using manually exported data, creating error risk at every step."},
+  {f:"SEFA schedule auto-population",sub:"Schedule of Expenditures of Federal Awards",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — Tyler's Grant Manager offers an Excel export with SEFA expenditure data. It is not a formatted, audit-ready SEFA — it requires significant manual formatting. OpenGov auto-populates a structured SEFA. Tyler's claim that 'Tyler can produce a SEFA' is operationally misleading — it produces raw data, not a SEFA."},
+  {f:"Uniform Grant Guidance (2 CFR 200) compliance",sub:"Configurable UGG compliance workflows built per program requirement",og:Y,ty:P,type:null,note:"OpenGov's platform is configurable to enforce 2 CFR 200 compliance requirements — allowable cost verification, allocation methodology, documentation checkpoints — as part of the grant workflow. These are configured per program rather than hardcoded, which means they can be tailored to each grant's specific requirements. Tyler's fund accounting enforces some 2 CFR 200 requirements passively through chart of accounts structure but cannot be configured into active compliance workflows."},
+  {f:"Program-specific grant compliance workflows",sub:"FEMA PA, BRIC, HMGP, CDBG — configurable per program",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's platform can be configured to model the specific documentation, reporting, and compliance requirements of any federal grant program. FEMA PA, BRIC, HMGP, and CDBG workflows have been built for OpenGov customers and can be built for Hall County. Tyler's grant module is a fixed financial coding structure — the same GL structure is applied to every grant regardless of program requirements. It cannot be configured into a purpose-built compliance workflow for a specific program."},
+  {f:"CDBG & community program workflows",sub:"HUD / Community Development Block Grant configurable",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — CDBG and similar workflows can be built on OpenGov's platform. Tyler has partial CDBG coverage through its GL fund structure but cannot be configured into a true program compliance workflow."},
+  {f:"Hard compliance gate — blocks disbursement",sub:"System prevents payment on non-compliant grants",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler has no equivalent. This directly prevents federal compliance findings from becoming repayment demands."},
+  {f:"Comprehensive audit trail",sub:"Every action, modification, and login logged to grant record",og:Y,ty:P,type:null,note:"Tyler has an audit trail at the ERP/GL level. Per-grant-record granularity is more complete in OpenGov's dedicated grants module."},
+]},
+{cat:"FINANCIAL MANAGEMENT & ERP INTEGRATION",rows:[
+  {f:"GL data sync — live financial data in grants system",sub:"Downstream sync from Tyler ERP so teams work from same data",og:Y,ty:Y,type:null,note:"If Hall County stays on Tyler GL: OpenGov performs a downstream sync, pulling live GL data into the grants system. No spreadsheet trackers, no manual exports. If Hall County is on OpenGov ERP: the grants module and GL share a single live data model — no sync layer at all."},
+  {f:"Orphaned PO / invoice matching workflow",sub:"Bulk-match unallocated ERP transactions to correct grant",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's Unmatched Expense Queue lets staff bulk-match miscoded transactions to the correct grant. Tyler users must manually identify and journal-entry correct them — a known pain point in multi-grant environments."},
+  {f:"Multi-year budget with allocations",sub:"Build and track grant budgets across fiscal years",og:Y,ty:Y,type:null,note:"PARITY — Tyler's project ledger supports multi-year grant budgets natively. Genuine Tyler strength tied to its GL foundation."},
+  {f:"Budget vs. actual at grant level",sub:"Real-time spend tracked against award amount",og:Y,ty:Y,type:null,note:"PARITY — Both vendors provide this. Tyler's is GL-native; OpenGov's is live within the grants module with dashboard visualization."},
+  {f:"Multi-source fund accounting",sub:"Tracks federal + state + local + bond funds simultaneously",og:Y,ty:Y,type:null,note:"PARITY — Both handle multi-fund accounting. Tyler's GASB-compliant fund structure is a genuine strength."},
+  {f:"Grants receivable balance on demand",sub:"Total unreconciled federal funds surfaced instantly",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — Tyler can generate this via custom reporting but requires manual report construction. OpenGov surfaces grants receivable as a real-time dashboard metric."},
+]},
+{cat:"EXECUTIVE VISIBILITY & RISK",rows:[
+  {f:"Executive Risk Register (Red/Yellow/Green)",sub:"Stoplight dashboard flagging at-risk grants for leadership",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov only. Customizable risk register using stoplight formula: expiry proximity, unreconciled balance, missing compliance tasks. This is a tool the Finance Director can use to do their own job better."},
+  {f:"Cross-portfolio grant status view",sub:"All active grants, statuses, and risk in one screen",og:Y,ty:P,type:null,note:"Tyler Grant Manager provides a list view by status. OpenGov's portfolio view includes compliance status, financial position, and risk indicators in a single visual."},
+  {f:"Deadline countdown and expiry alerts",sub:"Proactive notifications before grant deadlines",og:Y,ty:P,type:null,note:"Tyler provides date-driven warnings natively. OpenGov's alerts are configurable and notify specific staff roles automatically."},
+  {f:"Centralized grant record — eliminates institutional knowledge risk",sub:"All activity, docs, contacts, and history on one grant record; no staff dependency",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — One of the most underrated pain points OpenGov solves: when a grants manager leaves, retires, or is reassigned, everything they knew about a multi-year grant lives in their inbox and their head. In OpenGov, every action, document, contact, amendment, and compliance step is logged on the grant record. A new staff member can pick up any grant immediately. In Tyler, grant knowledge lives in spreadsheets and email threads that leave with the person."},
+]},
+];
+
+const cbpmData=[
+{cat:"CAPITAL PLANNING & BUDGETING",rows:[
+  {f:"Dedicated capital project management product",sub:"Purpose-built for planning, funding, and delivery — not an ERP module",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler has no dedicated capital project management product. Independent reviewers confirm Tyler Munis has 'no project management included.' Tyler's capital-related capability is its Project Ledger — a GL construct where staff create project codes, expense strings, and funding sources to track financial transactions. It tracks money against a code; it does not manage project delivery. OpenGov CBPM is purpose-built to connect capital planning, funding, and execution in one system."},
+  {f:"Multi-year Capital Improvement Plan (CIP) management",sub:"5–15 year CIP built, managed, and connected to project execution",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov builds and manages the full multi-year CIP in the same system used to execute and track projects. Changes to the plan flow through to active projects. Tyler has no CIP management product — agencies using Tyler compile their CIP manually each year from ERP exports and spreadsheets, then manage project delivery separately."},
+  {f:"What-if scenario modeling",sub:"Model alternate timelines, cost scenarios, and funding mixes",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov CBPM supports scenario modeling so Finance and Engineering can stress-test capital plans against funding availability and timeline constraints before committing. Tyler's Project Ledger has no scenario modeling capability — it records what was approved, not what could be."},
+  {f:"Multi-source funding alignment per project",sub:"Grants, bonds, and general fund dollars tied to specific project activities",og:Y,ty:P,type:"advantage",note:"Tyler can assign fund codes and funding sources to project ledger lines — this is genuine financial coding capability. What Tyler cannot do is connect those funding sources to compliance workflows, drawdown management, or grant program requirements. OpenGov links each funding source directly to the project activities it funds, with compliance tracking per source built into the same record."},
+  {f:"Capital budget vs. actual with forecast to complete",sub:"Planned cost, committed cost, and forecast-at-completion in one view",og:Y,ty:P,type:"advantage",note:"Tyler tracks budget vs. actual through the Project Ledger — this is real, and it is the strongest CBPM-adjacent capability Tyler has. What Tyler cannot provide is forward cost forecasting: cost-to-complete and forecast-at-completion are not documented native Tyler features. For a multi-year capital program, knowing where you've spent money is not the same as knowing where you'll land."},
+]},
+{cat:"PROJECT EXECUTION & TRACKING",rows:[
+  {f:"Project phase and milestone tracking",sub:"Planning → design → procurement → construction → closeout",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler has no phase or milestone tracking for capital projects. A capital project in Tyler is a financial coding structure with a budget and a ledger — it has no workflow, no phases, no dependencies, no schedule. OpenGov CBPM tracks each project through defined delivery phases with milestone dependencies and schedule management. When a project stalls or slips, OpenGov surfaces it. Tyler does not."},
+  {f:"Change order tracking within project record",sub:"Contract changes tracked against original scope and budget",og:Y,ty:P,type:"advantage",note:"Tyler's Project Ledger records the financial impact of change orders when they are entered as transactions — it does not manage the change order workflow, approval chain, or documentation. OpenGov tracks change orders within the project file alongside original contracts and budgets, with approval workflows and a linked document record."},
+  {f:"Cross-project portfolio dashboard for leadership",sub:"All capital projects, status, spend, and risk in one executive view",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler has no capital project portfolio dashboard. Tyler's reporting requires either the proprietary Tyler report writer or an external BI tool — neither provides real-time visual portfolio-level status. Finance Directors and City Managers using Tyler for capital programs compile project status from ERP reports and spreadsheets. OpenGov provides real-time executive dashboards so leadership can answer council questions without a reporting cycle."},
+  {f:"Document management per project",sub:"Plans, permits, contracts, photos, RFIs attached to project record",og:Y,ty:P,type:null,note:"Tyler has a separate Capital Assets module for asset accounting and a Content Management module for document storage — both are separate licensed products not integrated with project execution workflows. OpenGov's project record includes native document attachment. Hall County should verify whether they would need to license Tyler Content Management separately and how it connects to project records."},
+  {f:"Public-facing project dashboard and CIP transparency",sub:"Residents and elected officials can view project progress online",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov CBPM can publish interactive CIPs and project dashboards for public access, reducing FOIA requests and building resident trust. Tyler has no native public-facing project transparency capability — any public reporting requires manual export and publication outside the system."},
+  {f:"Compatibility with existing construction PM tools",sub:"Complements Procore, e-Builder — does not require replacement",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov CBPM is designed to complement existing construction management tools, adding the financial, grant, and compliance layer that Procore and e-Builder cannot provide. Tyler has no integration story for construction PM tools — agencies using Tyler and Procore operate them as entirely separate, unconnected systems."},
+]},
+{cat:"FUNDING & COMPLIANCE MANAGEMENT",rows:[
+  {f:"Grant and bond compliance tracking within project file",sub:"Drawdowns, reimbursements, and compliance deadlines in same record",og:Y,ty:P,type:"advantage",note:"Tyler can track grant and bond fund expenditures through the Project Ledger using fund codes and funding sources — this is genuine ERP-level financial tracking. What Tyler cannot do is connect those codes to compliance workflows, flag compliance deadlines, or manage drawdown requests within the same system. In Tyler, the grant module and Project Ledger are separate modules — staff cross-reference them manually. OpenGov connects funding compliance directly to the project record."},
+  {f:"Connected record: Grant compliance + project execution",sub:"When Grants and CBPM are both on OpenGov, one record covers both",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — When Hall County purchases both OpenGov Grants and CBPM, a grant-funded capital project is a single connected record. The compliance status of the grant and the execution status of the project are visible together, in one place, without any data export or system switching. Tyler's grant module and Project Ledger are separate modules with separate data structures — no connected record exists."},
+  {f:"Shared platform — Grants, CBPM, and PRO on one data model",sub:"All three OpenGov products share data natively; no cross-module exports",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov Grants, CBPM, and PRO are all built on the same platform and share a common data model. A grant-funded capital project does not require data to be manually moved between systems. Verify with your SE the specific handoff points between modules for Hall County's configuration. In Tyler, Grant Manager, Project Ledger, and procurement modules are separate data structures — any coordination between them requires manual cross-referencing or custom integration work."},
+]},
+{cat:"PLATFORM & ADMINISTRATION",rows:[
+  {f:"Low-code configurability — no vendor PS required",sub:"Finance and engineering configure workflows and dashboards without calling Tyler",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov CBPM is built on Government App Builder, a low-code platform. Hall County staff can configure workflows, dashboards, and forms without engaging OpenGov professional services. Tyler customization requires Tyler PS engagement — independent reviews confirm Tyler controls its codebase tightly, which limits configurability and means any workflow change goes through Tyler."},
+  {f:"Unlimited user model",sub:"Finance, engineering, leadership, and auditors all included",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Every person who needs to view project status, submit a capital request, or run a report on OpenGov is included at no extra cost. Tyler's per-seat licensing applies across its ERP modules — every additional Finance Director, engineer, or department head accessing Tyler capital data requires a licensed seat."},
+  {f:"ERP integration with Tyler GL",sub:"Financial data syncs bidirectionally with Tyler Munis if Hall County stays on Tyler ERP",og:Y,ty:Y,type:null,note:"PARITY in integration — OpenGov CBPM integrates with Tyler Munis GL so financial data stays in sync. If Hall County remains on Tyler for its financial back-end, OpenGov is the project management and planning front-end. The two are designed to work together, not compete."},
+
+]},
+];
+
+const proData=[
+{cat:"SOLICITATION DEVELOPMENT",rows:[
+  {f:"Guided RFx automation (Solicitation Development)",sub:"Answers project questions → auto-populates bid instructions, forms, T&Cs",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — The most decisive PRO differentiator. Tyler has no solicitation development product. OpenGov's guided automation auto-populates bid instructions, insurance requirements, terms, and pricing tables from policy-based questions. Zero equivalent exists in Tyler VSS or Contract Management."},
+  {f:"AI Scope Builder",sub:"AI-generated scope of work drafts in seconds",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OG Assist generates compliant scope drafts in seconds from a brief description. Tyler has no AI capability of any kind in procurement."},
+  {f:"Nationally shared scope/solicitation library",sub:"200,000+ government solicitations searchable in-platform",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's shared library allows staff to find existing public sector scopes without downloading PDFs. Tyler has no equivalent. Jefferson County (Tyler customer) reported being unable to use Tyler's bid management module at all after a commodity code upgrade."},
+  {f:"Intelligent boilerplates with version control",sub:"Agency-specific policies embedded; template changes broadcast",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Policy language is embedded in templates. Changes broadcast to all associated templates automatically. Tyler users manage boilerplate in Word documents."},
+  {f:"Section-level commenting and inline collaboration",sub:"Internal stakeholders comment and approve at clause level",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov allows internal customers and SMEs to comment and approve at the individual clause level during solicitation development. Tyler has no equivalent collaborative workflow."},
+  {f:"OG Assist in Solicitation Review (AI)",sub:"AI assistant embedded in solicitation workflow for real-time feedback",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OG Assist sits sidecar while editing solicitations. Analyzes the draft, flags gaps, predicts vendor questions, suggests stronger language. Now in Public Preview (April 2026). Tyler: zero AI."},
+]},
+{cat:"SUPPLIER ENGAGEMENT",rows:[
+  {f:"Public vendor portal — no login required to view bids",sub:"Any supplier can access solicitation details without registering",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov bids are publicly accessible without a vendor login. Tyler VSS requires vendor registration to view bid details. This is a barrier to entry that directly reduces competition and MWBE participation."},
+  {f:"Single vendor login across all governments",sub:"One registration to respond to any OpenGov agency's bids",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Vendors register once and respond to any OpenGov government's solicitations. Tyler VSS requires separate registration per agency."},
+  {f:"Free vendor access — no premium alert charges",sub:"Vendors never charged for bid notifications",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — OpenGov's vendor portal is 100% free. Tyler VSS charges for some notification tiers. Charging vendors reduces competition and creates inequity for MWBE suppliers who can't afford fees."},
+  {f:"Automated addenda notifications",sub:"All following vendors automatically notified and required to acknowledge",og:Y,ty:P,type:"advantage",note:"Tyler sends some notifications but OpenGov's addenda system requires vendor acknowledgment before submission — a compliance control Tyler cannot match."},
+  {f:"Public broadcasted Q&A",sub:"All vendor questions and answers visible to all bidders",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's Q&A is publicly broadcasted — all vendors see all questions and answers, reinforcing equity and reducing buyer workload. Tyler VSS has no Q&A feature."},
+  {f:"Sealed-bid compliant process",sub:"Bids secured until opening; tamper-evident audit trail",og:Y,ty:P,type:"advantage",note:"OpenGov's sealed-bid workflow is purpose-built for public procurement compliance. Tyler's general workflow was not designed around sealed bid requirements."},
+  {f:"Live chat support for vendors",sub:"Real-time help during bid response process",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov is the only public procurement solution offering live chat support for both buyers and vendors. Tyler has no vendor support channel within the procurement tool."},
+  {f:"AI vendor discovery (Discover Vendors)",sub:"AI analyzes solicitation and recommends best-fit vendors",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OG Assist analyzes solicitation details and recommends vendors from the network who may be a strong fit. Tyler: zero AI."},
+]},
+{cat:"EVALUATION & AWARDS",rows:[
+  {f:"Group evaluation module",sub:"Multi-evaluator scoring with side-by-side proposal comparison",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — Tyler VSS has no evaluation module. Evaluators using Tyler work outside the system. OpenGov supports multi-phased evaluations, multi-evaluator scorecards, side-by-side proposal comparison, and automated bid tabulations."},
+  {f:"Ranked scoring",sub:"Removes evaluator bias; many states consider this best practice",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov supports ranked scoring to remove bias. Tyler has no evaluation module."},
+  {f:"Best value + line-item + low-bid evaluation types",sub:"Flexible award methodologies",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov supports best value, low bid lump sum, and line-item awarding. Tyler VSS has no evaluation capability."},
+  {f:"Automated bid tabulation reports",sub:"Instant exportable tabulations at close of evaluation",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov auto-generates bid tabulation reports. Tyler users build these manually in Excel."},
+  {f:"Evaluation Stage Notices & Letters",sub:"Award and non-award letters generated and sent from system",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov generates and sends Award/Non-Award letters directly from the solicitation. Tyler users draft and send these outside the system via Outlook."},
+]},
+{cat:"CONTRACT MANAGEMENT",rows:[
+  {f:"Centralized searchable contract repository",sub:"All contracts in one publicly accessible portal",og:Y,ty:P,type:"advantage",note:"Tyler Contract Management stores contracts but does not offer a public-facing self-service portal. OpenGov's portal reduces FOIA requests and provides public transparency — a compliance differentiator for government."},
+  {f:"Bi-lateral contract onboarding checklists",sub:"Transparent workflow between agency and vendor for W-9, insurance, etc.",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's bi-lateral onboarding checklist creates a transparent workflow between buyers/SMEs and suppliers — both sides know exactly what they owe and when. Tyler Contract Management has no equivalent. Users rely on email and phone."},
+  {f:"Automated insurance management (COI extraction)",sub:"AI extracts policy dates, coverage types, and limits from uploaded COIs",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — GA'd April 2026. OpenGov automatically extracts key COI details (expiration dates, coverage types, limits) into structured fields when a vendor uploads a certificate. Tyler users manually read and re-enter COI data. PlanetBids offered this; OpenGov now matches it."},
+  {f:"Native e-signatures (including initials)",sub:"Send, sign, and track contracts without leaving OpenGov",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov has native e-signatures including required initials, reassign signatory, and CC notifications upon execution. Tyler Contract Management does not have native e-signatures — agencies must use DocuSign or Adobe Sign separately."},
+  {f:"Records retention automation",sub:"Schedule compliant deletion of old/orphaned documents",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov is the only procurement solution with built-in automated records retention. Tyler users manage document deletion manually, creating compliance risk and potential legal exposure."},
+  {f:"Contract audit history",sub:"Full timestamped log of every change to every contract record",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — OpenGov provides a comprehensive per-contract audit trail. Tyler has an ERP-level audit trail but per-contract-record granularity (who changed what field, when) is more complete in OpenGov."},
+  {f:"Milestone tracking and expiry alerts",sub:"Proactive notifications before contract deadlines",og:Y,ty:P,type:"advantage",note:"Tyler has basic milestone tracking. OpenGov's configurable notifications alert specific staff roles automatically and are managed without Tyler PS engagement."},
+  {f:"Vendor performance ratings",sub:"Peer-reviewed vendor ratings visible to procurement",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov integrates with Procurated for government-filed vendor reviews (Yelp-like). Tyler has no vendor performance rating feature."},
+  {f:"Contract spend visibility",sub:"Near real-time pre-encumbrance, actual, and encumbrance per contract",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — OpenGov's Contract Spend Integration pulls live spend data from the ERP (including Tyler) and displays it on the contract record. Tyler users must log into Munis separately to check spend against a contract."},
+]},
+{cat:"PLATFORM & ADMINISTRATION",rows:[
+  {f:"Unlimited user licenses",sub:"Every department head, auditor, and Finance Director included",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov PRO is unlimited users. Every person who needs to submit a purchase request, review a contract, or run a report is included at no extra cost. Tyler charges per seat across VSS and Contract Management."},
+  {f:"Real-time reporting dashboards",sub:"Sourcing, contract spend, vendor activity — no exports required",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov's new Sourcing & Contracts Dashboards (Q2 2026 GA) provide real-time visibility into cycle times, contract spend, and vendor engagement. Tyler requires manual report construction or external BI tools."},
+  {f:"Request management / intake module",sub:"Internal customers submit purchase requests with guided workflow",og:Y,ty:P,type:"advantage",note:"ADVANTAGE — OpenGov's Request Management module guides internal customers through purchase requests with budget checking, account code identification via AI, and approval routing. Tyler does not have a purpose-built intake module for procurement."},
+  {f:"Pavilion cooperative contract search integration",sub:"Search national cooperative contracts without leaving OpenGov",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov has embedded Pavilion search directly in the requisition workflow. Users can find pre-negotiated cooperative contracts without leaving the platform. Tyler has no equivalent."},
+  {f:"ERP integration (bidirectional with Tyler GL)",sub:"Vendor records, budget codes, POs sync with financial system",og:Y,ty:Y,type:null,note:"PARITY in integration — PRO integrates bidirectionally with Tyler Munis GL. Budget codes, vendor records, and PO data sync. This makes the 'two systems' objection moot — PRO is the procurement front-end, Tyler is the financial back-end."},
+  {f:"Purpose-built for public sector",sub:"Compliance, transparency, equity features built-in by design",og:Y,ty:N,type:"advantage",note:"ADVANTAGE — OpenGov PRO was designed for public procurement from day one: sealed bids, public portals, public Q&A, MWBE tracking, records retention. Tyler's procurement modules were built as ERP extensions, not purpose-built public procurement tools."},
+]},
+];
+
+let grandOG=0,grandTY=0,grandMax=0;
+
+function buildTable(sections,tbodyId,scoreOGid,scoreTYid){
+  const tbody=document.getElementById(tbodyId);
+  let ogT=0,tyT=0,maxT=0;
+  sections.forEach(sec=>{
+    const cr=document.createElement('tr');cr.className='cat-row';
+    cr.innerHTML=`<td colspan="4">${sec.cat}</td>`;tbody.appendChild(cr);
+    let secOG=0,secTY=0,secMax=0;
+    sec.rows.forEach(row=>{
+      const tr=document.createElement('tr');
+      const isAdv=row.type==='advantage',isGap=row.type==='gap';
+      tr.className='feat'+(isAdv?' is-adv':isGap?' is-gap':'');
+      tr.dataset.type=row.type||'neutral';
+      tr.dataset.table=tbodyId;
+      const tag=isAdv?`<span class="tag tag-adv">OG WIN</span>`:isGap?`<span class="tag tag-gap">GAP</span>`:'';
+      tr.innerHTML=`<td class="feat-cell">${tag}${row.f}${row.sub?`<div class="sub">${row.sub}</div>`:''}</td><td class="sym-cell">${sym(row.og)}</td><td class="sym-cell">${sym(row.ty)}</td><td class="note-cell">${row.note||''}</td>`;
+      tbody.appendChild(tr);
+      const os=scoreVal(row.og),ts=scoreVal(row.ty);
+      ogT+=os;tyT+=ts;secOG+=os;secTY+=ts;secMax+=2;maxT+=2;
+    });
+    const st=document.createElement('tr');st.className='subtotal';
+    const ogP=Math.round(secOG/secMax*100),tyP=Math.round(secTY/secMax*100);
+    const ogC=secOG>secTY?'b-og':secOG===secTY?'b-tie':'b-ty';
+    const adv=sec.rows.filter(r=>r.type==='advantage').length;
+    const gap=sec.rows.filter(r=>r.type==='gap').length;
+    st.innerHTML=`<td class="st-label">Section score</td><td class="st-score"><span class="badge ${ogC}">OG: ${secOG}/${secMax}</span></td><td class="st-score"><span class="badge b-ty">TY: ${secTY}/${secMax}</span></td><td class="st-note">${adv} OG win${adv!==1?'s':''} · ${gap} gap${gap!==1?'s':''}</td>`;
+    tbody.appendChild(st);
+  });
+  document.getElementById(scoreOGid).textContent=`${ogT}/${maxT}`;
+  document.getElementById(scoreTYid).textContent=`${tyT}/${maxT}`;
+  grandOG+=ogT;grandTY+=tyT;grandMax+=maxT;
+}
+
+buildTable(grantsData,'tbody-grants','og-score-grants','ty-score-grants');
+buildTable(cbpmData,'tbody-cbpm','og-score-cbpm','ty-score-cbpm');
+buildTable(proData,'tbody-pro','og-score-pro','ty-score-pro');
+
+document.getElementById('total-og').textContent=`${grandOG}/${grandMax}`;
+document.getElementById('total-ty').textContent=`${grandTY}/${grandMax}`;
+document.getElementById('total-feat').textContent=grandMax/2;
+
+function filter(tableKey,mode){
+  const rows=document.querySelectorAll(`[data-table="tbody-${tableKey}"]`);
+  rows.forEach(tr=>{
+    const t=tr.dataset.type;
+    if(mode==='all')tr.classList.remove('hidden');
+    else if(mode==='advantage')tr.classList.toggle('hidden',t!=='advantage');
+    else if(mode==='gap')tr.classList.toggle('hidden',t!=='gap');
+  });
+  if(tableKey===currentTab) syncUrlParams();
+}
+
+const VALID_TABS=['grants','cbpm','pro'];
+let currentTab='grants';
+
+function syncUrlParams(){
+  try{
+    const u=new URL(window.location.href);
+    u.searchParams.set('tab',currentTab);
+    const newUrl=u.pathname+u.search+u.hash;
+    history.replaceState({},'',newUrl);
+  }catch(_){/* file:// or opaque URL */}
+}
+
+function switchTab(name,btn){
+  if(!VALID_TABS.includes(name))return;
+  currentTab=name;
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.remove('active');
+    b.setAttribute('aria-selected','false');
+  });
+  document.getElementById('tab-'+name).classList.add('active');
+  const b=btn||document.querySelector('.tab-btn[data-tab="'+name+'"]');
+  if(b){
+    b.classList.add('active');
+    b.setAttribute('aria-selected','true');
+  }
+  syncUrlParams();
+}
+
+function applyTabFromUrl(){
+  try{
+    const t=new URLSearchParams(window.location.search).get('tab');
+    if(t&&VALID_TABS.includes(t)) switchTab(t);
+  }catch(_){}
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>switchTab(btn.dataset.tab,btn));
+});
+
+applyTabFromUrl();
+
+(function shareLinkUi(){
+  const hint=document.getElementById('share-host-hint');
+  const feedback=document.getElementById('copy-share-feedback');
+  const btn=document.getElementById('copy-share-link');
+  if(!btn)return;
+  try{
+    if(location.protocol==='file:') hint.hidden=false;
+  }catch(_){}
+  btn.addEventListener('click',async()=>{
+    let href;
+    try{
+      const u=new URL(window.location.href);
+      u.searchParams.set('tab',currentTab);
+      href=u.toString();
+    }catch(e){
+      href=window.location.href;
+    }
+    try{
+      await navigator.clipboard.writeText(href);
+      if(feedback){
+        feedback.hidden=false;
+        setTimeout(()=>{feedback.hidden=true;},2000);
+      }
+    }catch(_){
+      window.prompt('Copy this link:',href);
+    }
+  });
+})();
+</script>
+</body>
+</html>
